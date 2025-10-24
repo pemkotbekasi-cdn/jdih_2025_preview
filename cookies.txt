@@ -1,0 +1,8 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+web.archive.org	TRUE	/	FALSE	1999999999	wb-p-SERVER	wwwb-app225
+upload.wikimedia.org	TRUE	/	FALSE	1999999999	WMF-Uniq	rTYqICJSJM8OCIp9FAk9SAKWAAEBAFvdqECgZ7U4Alj5zkU77d0mz8FpICkBIW-D
+upload.wikimedia.org	TRUE	/	FALSE	1999999999	SameSite	None
+.highcharts.com	TRUE	/	FALSE	1999999999	_cfuvid	MBqoO.60d8gJbmJLyD4s4HydAFHmFYKz9QtXoLJcdq4-1761310352093-0.0.1.1-604800000
+code.highcharts.com	TRUE	/	FALSE	1999999999	SameSite	None
+

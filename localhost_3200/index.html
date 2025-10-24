@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!-- Mirrored from localhost:3200/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 24 Oct 2025 12:47:54 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Beranda - JDIH Kota Bekasi</title>
+    <meta name="description" content="Portal JDIH Kota Bekasi - Akses Informasi Hukum Terpadu">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com/">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" />
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/tailwind/tailwind.min.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="public/shuffle-for-tailwind.png">
+    
+    <!-- Custom CSS -->
+    <style>
+        .dropdown-container:hover .dropdown-menu { display: block; }
+        .mobile-dropdown-menu.show { display: block; }
+        .mobile-menu.show { display: block; }
+        
+        /* Audio Player Styles */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .audio-player:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            transform: translateY(-2px);
+        }
+        
+        .audio-player.minimized {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            justify-content: center;
+        }
+        
+        .audio-player-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .audio-player-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        .audio-player-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+        
+        .audio-player-info {
+            color: white;
+            font-size: 14px;
+            max-width: 200px;
+        }
+        
+        .audio-player-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .audio-player-status {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .volume-control {
+            width: 60px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .audio-playing {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        /* Floating Mascot Styles */
+        .floating-mascot {
+            position: fixed;
+            z-index: 999;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .floating-mascot img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+        }
+        
+        .mascot-left {
+            left: 20px;
+            bottom: 150px;
+            animation: floatLeft 6s ease-in-out infinite;
+        }
+        
+        .mascot-right {
+            right: 20px;
+            bottom: 150px;
+            animation: floatRight 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatLeft {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(-3deg);
+            }
+        }
+        
+        @keyframes floatRight {
+            0%, 100% {
+                transform: translateY(0) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(3deg);
+            }
+        }
+        
+        /* Hide mascots on mobile */
+        @media (max-width: 1024px) {
+            .floating-mascot {
+                display: none;
+            }
+        }
+        
+        /* Make mascots smaller on tablets */
+        @media (min-width: 1025px) and (max-width: 1280px) {
+            .mascot-left img,
+            .mascot-right img {
+                width: 120px;
+            }
+        }
+        
+        /* Full size on desktop */
+        @media (min-width: 1281px) {
+            .mascot-left img,
+            .mascot-right img {
+                width: 180px;
+            }
+        }
+        
+        /* Highcharts Custom Styles */
+        .highcharts-figure,
+        .highcharts-data-table table {
+            width: 100%;
+            margin: 1em 0;
+        }
+
+        .highcharts-figure {
+            min-height: 250px;
+        }
+
+        .highcharts-data-table table {
+            font-family: Verdana, sans-serif;
+            border-collapse: collapse;
+            border: 1px solid #e6e6e6;
+            margin: 10px auto;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .highcharts-data-table caption {
+            padding: 1em 0;
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        .highcharts-data-table th {
+            font-weight: 600;
+            padding: 0.5em;
+        }
+
+        .highcharts-data-table td,
+        .highcharts-data-table th,
+        .highcharts-data-table caption {
+            padding: 0.5em;
+        }
+
+        .highcharts-data-table thead tr,
+        .highcharts-data-table tbody tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+
+        .highcharts-description {
+            margin: 0.3rem 10px;
+        }
+        
+        /* Typewriter Effect */
+        .typewriter-text {
+            overflow: hidden;
+            border-right: 3px solid rgba(255, 255, 255, 0.8);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.05em;
+            animation: typing 3.5s steps(50, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        .typewriter-delay {
+            opacity: 0;
+            animation: typing-delay 3s steps(60, end) 3.5s, blink-caret 0.75s step-end infinite 3.5s, fade-in 0.5s ease-in 3.5s forwards;
+            border-right: 3px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes typing {
+            from { 
+                width: 0;
+                opacity: 1;
+            }
+            to { 
+                width: 100%;
+                opacity: 1;
+            }
+        }
+        
+        @keyframes typing-delay {
+            from { 
+                width: 0;
+            }
+            to { 
+                width: 100%;
+            }
+        }
+        
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes blink-caret {
+            from, to { 
+                border-color: transparent;
+            }
+            50% { 
+                border-color: rgba(255, 255, 255, 0.8);
+            }
+        }
+        
+        /* Remove cursor after animation */
+        .typewriter-text.animation-done,
+        .typewriter-delay.animation-done {
+            border-right: none;
+        }
+        
+        /* Link Terkait Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        /* Floating Device Animation */
+        .floating-device {
+            animation: float-device 3s ease-in-out infinite;
+        }
+        
+        @keyframes float-device {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        /* Zoom In/Out Animation for Link Terkait Logos */
+        .logo-zoom {
+            animation: zoomInOut 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-zoom:hover {
+            animation: none;
+            transform: scale(1.2) !important;
+        }
+        
+        @keyframes zoomInOut {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        /* Link Terkait hover effect */
+        .logo-link {
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-link:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="antialiased bg-body text-body font-body">
+    <!-- Floating Mascots -->
+    <div class="floating-mascot mascot-left">
+        <img src="images/pokasi-mascot.png" alt="Pokasi - Maskot Kota Bekasi" title="Pokasi - Maskot Kota Bekasi">
+    </div>
+    
+    <div class="floating-mascot mascot-right">
+        <img src="images/bangbek.png" alt="Bangbek" title="Bangbek - Maskot Kota Bekasi">
+    </div>
+    
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="audio/background-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Audio Player Widget -->
+    <div class="audio-player" id="audioPlayer">
+        <button class="audio-player-btn" id="playPauseBtn" title="Play/Pause">
+            <svg id="playIcon" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" style="display:none;" viewBox="0 0 24 24">
+                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+            </svg>
+        </button>
+        
+        <div class="audio-player-info" id="playerInfo">
+            <div class="audio-player-title">Musik Latar</div>
+            <div class="audio-player-status">Klik untuk memutar</div>
+        </div>
+        
+        <input type="range" min="0" max="100" value="50" class="volume-control" id="volumeControl" title="Volume">
+        
+        <button class="audio-player-btn" id="minimizeBtn" title="Minimize">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 13H5v-2h14v2z"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="">
+        <!-- Header/Navigation -->
+        <nav class="bg-white shadow-lg border-b border-coolGray-200 sticky top-0 z-50 transition-all duration-300" id="main-nav">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo/Brand -->
+      <div class="flex-shrink-0 flex items-center">
+        <a href="index.html"><img class="h-10 w-auto" src="images/logos/logo-jdih-bekasi.png" alt="Logo JDIH Kota Bekasi"></a>
+        <div class="ml-3">
+          <h1 class="text-lg font-bold text-darkCoolGray-900">JDIH Kota Bekasi</h1>
+          <p class="text-sm text-coolGray-500">Jaringan Dokumentasi & Informasi Hukum</p>
+        </div>
+      </div>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden lg:block">
+        <div class="ml-10 flex items-baseline space-x-4">
+          <!-- Beranda -->
+          <a href="index.html" class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Beranda</a>
+          
+          <!-- Profile Dropdown -->
+          <div class="relative dropdown-container">
+            <button class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200 dropdown-toggle">
+              Profile
+              <svg class="ml-1 h-4 w-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden dropdown-menu z-50">
+              <div class="py-1">
+                <a href="profile/sejarah.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Sejarah</a>
+                <a href="profile/visi-misi.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Visi Misi</a>
+                <a href="profile/struktur.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Struktur Organisasi</a>
+                <a href="profile/pejabat.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Data Pejabat</a>
+                <a href="profile/tupoksi.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Tupoksi</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Publikasi Dropdown -->
+          <div class="relative dropdown-container">
+            <button class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200 dropdown-toggle">
+              Publikasi
+              <svg class="ml-1 h-4 w-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden dropdown-menu z-50">
+              <div class="py-1">
+                <a href="publikasi/berita.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Berita</a>
+                <a href="publikasi/agenda.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Agenda</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Galeri -->
+          <a href="galeri.html" class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Galeri</a>
+          
+          <!-- Layanan Dropdown -->
+          <div class="relative dropdown-container">
+            <button class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200 dropdown-toggle">
+              Layanan
+              <svg class="ml-1 h-4 w-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden dropdown-menu z-50">
+              <div class="py-1">
+                <a href="layanan/call-center.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Call Center</a>
+                <a href="layanan/s4pn-lapor.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">S4PN Lapor</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Dokumen Dropdown -->
+          <div class="relative dropdown-container">
+            <button class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200 dropdown-toggle">
+              Dokumen
+              <svg class="ml-1 h-4 w-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden dropdown-menu z-50">
+              <div class="py-1">
+                <a href="dokumen/renja.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Renja</a>
+                <a href="dokumen/renstra.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Renstra</a>
+                <a href="dokumen/iku.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">IKU</a>
+                <a href="dokumen/lkip.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">LKIP</a>
+                <a href="dokumen/ikm.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">IKM</a>
+                <a href="dokumen/perkin.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Perkin</a>
+                <a href="dokumen/lainnya.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Dokumen Lainnya</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PPID Dropdown -->
+          <div class="relative dropdown-container">
+            <button class="text-coolGray-700 hover:text-green-600 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-colors duration-200 dropdown-toggle">
+              PPID
+              <svg class="ml-1 h-4 w-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div class="absolute right-0 mt-2 w-60 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden dropdown-menu z-50">
+              <div class="py-1">
+                <a href="ppid/berkala.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Informasi Berkala</a>
+                <a href="ppid/serta-merta.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Informasi Serta Merta</a>
+                <a href="ppid/setiap-saat.html" class="block px-4 py-2 text-sm text-coolGray-700 hover:bg-coolGray-50 hover:text-green-600">Informasi Setiap Saat</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Hubungi Kami -->
+          <a href="contact.html" class="bg-green-500 hover:bg-green-600 text-green-50 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200">Hubungi Kami</a>
+        </div>
+      </div>
+      
+      <!-- Mobile menu button -->
+      <div class="lg:hidden">
+        <button class="mobile-menu-toggle text-coolGray-700 hover:text-green-600 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50">
+          <svg class="h-6 w-6 mobile-menu-icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg class="h-6 w-6 mobile-menu-icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div class="lg:hidden hidden mobile-menu">
+    <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-coolGray-200">
+      <!-- Beranda -->
+      <a href="index.html" class="block px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Beranda</a>
+      
+      <!-- Profile Mobile Dropdown -->
+      <div class="mobile-dropdown-container">
+        <button class="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md mobile-dropdown-toggle">
+          Profile
+          <svg class="h-5 w-5 transform transition-transform duration-200 mobile-dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="hidden pl-6 mobile-dropdown-menu">
+          <a href="profile/sejarah.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Sejarah</a>
+          <a href="profile/visi-misi.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Visi Misi</a>
+          <a href="profile/struktur.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Struktur Organisasi</a>
+          <a href="profile/pejabat.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Data Pejabat</a>
+          <a href="profile/tupoksi.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Tupoksi</a>
+        </div>
+      </div>
+      
+      <!-- Publikasi Mobile Dropdown -->
+      <div class="mobile-dropdown-container">
+        <button class="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md mobile-dropdown-toggle">
+          Publikasi
+          <svg class="h-5 w-5 transform transition-transform duration-200 mobile-dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="hidden pl-6 mobile-dropdown-menu">
+          <a href="publikasi/berita.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Berita</a>
+          <a href="publikasi/agenda.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Agenda</a>
+        </div>
+      </div>
+      
+      <!-- Galeri -->
+      <a href="galeri.html" class="block px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Galeri</a>
+      
+      <!-- Layanan Mobile Dropdown -->
+      <div class="mobile-dropdown-container">
+        <button class="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md mobile-dropdown-toggle">
+          Layanan
+          <svg class="h-5 w-5 transform transition-transform duration-200 mobile-dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="hidden pl-6 mobile-dropdown-menu">
+          <a href="layanan/call-center.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Call Center</a>
+          <a href="layanan/s4pn-lapor.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">S4PN Lapor</a>
+        </div>
+      </div>
+      
+      <!-- Dokumen Mobile Dropdown -->
+      <div class="mobile-dropdown-container">
+        <button class="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md mobile-dropdown-toggle">
+          Dokumen
+          <svg class="h-5 w-5 transform transition-transform duration-200 mobile-dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="hidden pl-6 mobile-dropdown-menu">
+          <a href="dokumen/renja.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Renja</a>
+          <a href="dokumen/renstra.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Renstra</a>
+          <a href="dokumen/iku.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">IKU</a>
+          <a href="dokumen/lkip.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">LKIP</a>
+          <a href="dokumen/ikm.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">IKM</a>
+          <a href="dokumen/perkin.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Perkin</a>
+          <a href="dokumen/lainnya.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Dokumen Lainnya</a>
+        </div>
+      </div>
+      
+      <!-- PPID Mobile Dropdown -->
+      <div class="mobile-dropdown-container">
+        <button class="w-full flex items-center justify-between px-3 py-2 text-base font-medium text-coolGray-700 hover:text-green-600 hover:bg-coolGray-50 rounded-md mobile-dropdown-toggle">
+          PPID
+          <svg class="h-5 w-5 transform transition-transform duration-200 mobile-dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="hidden pl-6 mobile-dropdown-menu">
+          <a href="ppid/berkala.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Informasi Berkala</a>
+          <a href="ppid/serta-merta.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Informasi Serta Merta</a>
+          <a href="ppid/setiap-saat.html" class="block px-3 py-2 text-sm text-coolGray-600 hover:text-green-600 hover:bg-coolGray-50 rounded-md">Informasi Setiap Saat</a>
+        </div>
+      </div>
+      
+      <!-- Hubungi Kami -->
+      <a href="contact.html" class="block px-3 py-2 text-base font-medium bg-green-500 text-white hover:bg-green-600 rounded-md">Hubungi Kami</a>
+    </div>
+  </div>
+</nav>
+        
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Carousel Section -->
+<section class="relative">
+    <div class="hero-carousel relative overflow-hidden h-96 md:h-[500px]">
+        <div
+            class="carousel-container flex transition-transform duration-500 ease-in-out">
+            <div class="carousel-slide min-w-full relative">
+                <!-- Background Video -->
+                <video
+                    autoplay="autoplay"
+                    muted="muted"
+                    loop="loop"
+                    playsinline="playsinline"
+                    class="w-full h-full object-cover absolute inset-0">
+                    <source src="video/jdih-background.mp4" type="video/mp4">
+                    <!-- Fallback image if video not supported -->
+                    <img
+                        src="https://placehold.co/1200x500"
+                        alt="Portal JDIH Kota Bekasi"
+                        class="w-full h-full object-cover">
+                </video>
+                <div
+                    class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1
+                            class="mb-4 text-3xl md:text-5xl leading-tight font-bold tracking-tighter typewriter-text">Selamat Datang Di Portal JDIH Kota Bekasi</h1>
+                        <p class="mb-6 text-lg md:text-xl typewriter-text typewriter-delay">Jaringan Dokumentasi dan Informasi Hukum Pemerintah Kota Bekasi</p>
+
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-slide min-w-full relative">
+                <img
+                    src="https://placehold.co/1200x500"
+                    alt="Pelayanan Informasi Hukum"
+                    class="w-full h-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="mb-4 text-3xl md:text-5xl leading-tight font-bold tracking-tighter">Pelayanan Informasi Hukum</h1>
+                        <p class="mb-6 text-lg md:text-xl">Transparansi dan Akuntabilitas untuk Masyarakat</p>
+                        <a
+                            href="ppid/berkala.html"
+                            class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">Informasi Publik</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-slide min-w-full relative">
+                <img
+                    src="https://placehold.co/1200x500"
+                    alt="Digitalisasi Hukum"
+                    class="w-full h-full object-cover">
+                <div
+                    class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h1 class="mb-4 text-3xl md:text-5xl leading-tight font-bold tracking-tighter">Digitalisasi Dokumen Hukum</h1>
+                        <p class="mb-6 text-lg md:text-xl">Akses Mudah, Cepat, dan Terpercaya</p>
+                        <a
+                            href="search.html"
+                            class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">Cari Dokumen</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navigation Buttons -->
+        <button
+            class="carousel-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full p-2 transition-all">
+            <svg
+                class="w-6 h-6 text-gray-800"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24">
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+        <button
+            class="carousel-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 rounded-full p-2 transition-all">
+            <svg
+                class="w-6 h-6 text-gray-800"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24">
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+        <!-- Indicators -->
+        <div
+            class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            <button
+                class="carousel-indicator w-3 h-3 bg-white bg-opacity-50 rounded-full transition-all active"
+                data-slide="0"></button>
+            <button
+                class="carousel-indicator w-3 h-3 bg-white bg-opacity-50 rounded-full transition-all"
+                data-slide="1"></button>
+            <button
+                class="carousel-indicator w-3 h-3 bg-white bg-opacity-50 rounded-full transition-all"
+                data-slide="2"></button>
+        </div>
+    </div>
+</section>
+
+<!-- Produk Hukum Widget Section -->
+<section class="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2
+                class="mb-4 text-2xl md:text-4xl leading-tight text-gray-900 font-bold tracking-tighter">
+                <span class="text-red-600">Cari</span>
+                Produk Hukum</h2>
+            <p class="text-base text-gray-600 max-w-2xl mx-auto">Database lengkap produk hukum daerah Kota Bekasi</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="max-w-6xl mx-auto mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <form action="http://localhost:3200/dokumen/lainnya" method="GET">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Jenis Produk Hukum -->
+                        <div>
+                            <label class="block text-gray-900 font-bold mb-3 text-lg">Jenis Produk Hukum</label>
+
+                            <div class="relative">
+                                <select
+                                    name="jenis"
+                                    class="w-full bg-white rounded-lg px-5 py-3 text-gray-700 appearance-none border-2 border-blue-500 focus:ring-2 focus:ring-blue-400 focus:border-blue-500 focus:outline-none text-base cursor-pointer">
+                                    <option value="">Semua Jenis</option>
+                                    <option value="perda">Peraturan Daerah</option>
+                                    <option value="perwali">Peraturan Walikota</option>
+                                    <option value="sk">Keputusan Walikota</option>
+                                    <option value="pergub">Peraturan Gubernur</option>
+                                    <option value="permen">Peraturan Menteri</option>
+                                </select>
+                                <svg
+                                    class="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-blue-600 pointer-events-none"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewbox="0 0 24 24">
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Nomor -->
+                        <div>
+                            <label class="block text-gray-900 font-bold mb-3 text-lg">Nomor</label>
+                            <input
+                                type="text"
+                                name="nomor"
+                                placeholder="Nomor Peraturan"
+                                class="w-full bg-white rounded-lg px-5 py-3 text-gray-700 placeholder-gray-400 border-2 border-gray-300 focus:ring-2 focus:ring-blue-400 focus:border-blue-500 focus:outline-none text-base">
+                        </div>
+
+                        <!-- Tahun -->
+                        <div>
+                            <label class="block text-gray-900 font-bold mb-3 text-lg">Tahun</label>
+                            <input
+                                type="text"
+                                name="tahun"
+                                placeholder="Tahun Peraturan"
+                                class="w-full bg-white rounded-lg px-5 py-3 text-gray-700 placeholder-gray-400 border-2 border-gray-300 focus:ring-2 focus:ring-blue-400 focus:border-blue-500 focus:outline-none text-base">
+                        </div>
+
+                        <!-- Tentang -->
+                        <div>
+                            <label class="block text-gray-900 font-bold mb-3 text-lg">Tentang</label>
+                            <input
+                                type="text"
+                                name="tentang"
+                                placeholder="Peraturan Tentang"
+                                class="w-full bg-white rounded-lg px-5 py-3 text-gray-700 placeholder-gray-400 border-2 border-gray-300 focus:ring-2 focus:ring-blue-400 focus:border-blue-500 focus:outline-none text-base">
+                        </div>
+                    </div>
+
+                    <!-- Button Submit -->
+                    <div class="mt-6 flex justify-end">
+                        <button
+                            type="submit"
+                            class="bg-blue-500 hover:bg-blue-600 text-white px-10 py-3 rounded-lg font-bold text-base transition-colors shadow-md">
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+       
+    </div>
+</div>
+</section>
+
+
+            <!-- Testimonial Section -->
+            <section
+                x-data="{ current: 0 }"
+                class="py-24 md:pb-28 bg-white"
+                style="background-image: url('flex-ui-assets/elements/pattern-white.svg'); background-position: center;">
+                <div class="container px-4 mx-auto">
+                    <div class="flex flex-wrap lg:items-stretch -mx-4">
+                        <div class="w-full lg:w-1/2 px-4 mb-10 lg:mb-0 flex">
+                            <div
+                                class="relative overflow-hidden mx-auto rounded-md flex-1"
+                                style="max-width: 480px;">
+                                <svg
+                                    class="ml-1"
+                                    width="17"
+                                    height="20"
+                                    viewbox="0 0 17 20"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M15.5 9.13001L1.50001 1.05001C1.34799 0.962237 1.17554 0.916031 1.00001 0.916031C0.824471 0.916031 0.652027 0.962237 0.500008 1.05001C0.347404 1.13811 0.220789 1.26497 0.132986 1.41775C0.0451825 1.57053 -0.000691684 1.7438 7.88292e-06 1.92001V18.08C-0.000691684 18.2562 0.0451825 18.4295 0.132986 18.5823C0.220789 18.735 0.347404 18.8619 0.500008 18.95C0.652027 19.0378 0.824471 19.084 1.00001 19.084C1.17554 19.084 1.34799 19.0378 1.50001 18.95L15.5 10.87C15.6539 10.7828 15.7819 10.6563 15.871 10.5035C15.96 10.3506 16.007 10.1769 16.007 10C16.007 9.82311 15.96 9.64938 15.871 9.49654C15.7819 9.3437 15.6539 9.21722 15.5 9.13001ZM2.00001 16.35V3.65001L13 10L2.00001 16.35Z"
+                                        fill="white"></path>
+                                </svg>
+
+                                <img
+                                    class="w-full h-full"
+                                    src="../jdih.bekasikota.go.id/PBF06702.png"
+                                    alt="Foto Wali Kota Bekasi"/>
+
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-1/2 px-4 flex">
+                            <div class="flex flex-col justify-center flex-1" x-show="current === 0">
+
+                                <div class="relative pt-12 pb-6 sm:p-6 mb-8">
+                                    <img
+                                        class="absolute top-0 left-0"
+                                        src="flex-ui-assets/elements/testimonials/quote-top-green.svg"
+                                        alt=""/>
+                                    <img
+                                        class="absolute bottom-0 right-0"
+                                        src="flex-ui-assets/elements/testimonials/quote-down-green.svg"
+                                        alt=""/>
+                                    <div class="relative">
+                                        <h2 class="text-2xl md:text-4xl font-semibold tracking-tighter">Sambutan Wali Kota Bekasi</h2>
+                                    </div>
+                                </div>
+                                <div class="sm:px-6 mb-14">
+                                    <h3 class="mb-2 text-xl md:text-2xl font-semibold">Assalamu'alaikum warahmatullahi wabarakatuh,</h3>
+                                    <span class="text-lg text-coolGray-500 font-medium">Dalam rangka memberikan
+                                        pelayanan kepada masyarakat terhadap permintaan produk hukum daerah dan
+                                        informasi hukum, maka Pemerintah Kota Bekasi melalui Jaringan Dokumentasi dan
+                                        Informasi Hukum berupaya melakukan penataan dan penyelenggaraan dokumentasi
+                                        hukum secara terpadu, terorganisir, dan mudah diakses. Dasar hukum terbentuknya
+                                        Jaringan Dokumentasi dan Informasi Hukum Kota Bekasi adalah Peraturan Wali Kota
+                                        Bekasi Nomor 18 Tahun 2014 tentang Pengelolaan Jaringan Dokumentasi dan
+                                        Informasi Hukum Kota Bekasi. dimana Peraturan Wali Kota ini merupakan amanah
+                                        dari Peraturan Presiden Republik Indonesia Nomor 33 Tahun 2012 Tentang Jaringan
+                                        Domuntasi dan Informasi Hukum Nasional. melalui jaringan dokumentasi dan
+                                        informasi hukum ini, kita dapat membangun budaya hukum yang kuat dan
+                                        meningkatkan kualitas pelayanan publik. Mari kita bekerja sama untuk menciptakan
+                                        kota yang lebih baik, lebih transparan, dan lebih berkeadilan.</span>
+                                    <h3 class="mb-2 text-xl md:text-2xl font-semibold">Wassalamu'alaikum warahmatullahi wabarakatuh.</h3>
+
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 sm:px-6">
+                                <div
+                                    x-on:click="current = 0"
+                                    :class="{'bg-green-500': current === 0, 'bg-coolGray-100': current !== 0 }"
+                                    class="inline-block h-3 w-3 rounded-full cursor-pointer bg-green-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+                <!-- section Monografi Hukum -->
+            <section>
+                <!-- Product Categories Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+    <a
+        href="dokumen/lainnya3061.html?jenis=monografi"
+        class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer transform hover:-translate-y-2 hover:scale-105 flex flex-col items-center text-center border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 group">
+        <div
+            class="mb-4 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <img
+                src="../jdih.tangerangkota.go.id/assets/images/book.png"
+                alt="Monografi Hukum"
+                class="w-24 h-24 object-contain">
+        </div>
+        <h3
+            class="text-gray-800 font-bold text-base mb-2 group-hover:text-blue-600 transition-colors">Monografi Hukum</h3>
+        <span
+            class="text-4xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">48</span>
+    </a>
+
+    <!-- Artikel Hukum -->
+    <a
+        href="dokumen/lainnyae390.html?jenis=artikel"
+        class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer transform hover:-translate-y-2 hover:scale-105 flex flex-col items-center text-center border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 group">
+        <div
+            class="mb-4 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <img
+                src="../jdih.tangerangkota.go.id/assets/images/book.png"
+                alt="Artikel Hukum"
+                class="w-24 h-24 object-contain">
+        </div>
+        <h3
+            class="text-gray-800 font-bold text-base mb-2 group-hover:text-blue-600 transition-colors">Artikel Hukum</h3>
+        <span
+            class="text-4xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">7</span>
+    </a>
+
+    <!-- Yurisprudensi -->
+    <a
+        href="dokumen/lainnya5e6a.html?jenis=yurisprudensi"
+        class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer transform hover:-translate-y-2 hover:scale-105 flex flex-col items-center text-center border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 group">
+        <div
+            class="mb-4 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <img
+                src="../jdih.tangerangkota.go.id/assets/images/book.png"
+                alt="Yurisprudensi"
+                class="w-24 h-24 object-contain">
+        </div>
+        <h3
+            class="text-gray-800 font-bold text-base mb-2 group-hover:text-blue-600 transition-colors">Yurisprudensi</h3>
+        <span
+            class="text-4xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">12</span>
+    </a>
+
+    <!-- Peraturan Daerah -->
+    <a
+        href="dokumen/lainnya1cc4.html?jenis=perda"
+        class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 p-8 cursor-pointer transform hover:-translate-y-2 hover:scale-105 flex flex-col items-center text-center border-2 border-gray-200 hover:border-blue-400 hover:bg-blue-50 group">
+        <div
+            class="mb-4 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <img
+                src="../jdih.tangerangkota.go.id/assets/images/book.png"
+                alt="Peraturan Daerah"
+                class="w-24 h-24 object-contain">
+        </div>
+        <h3
+            class="text-gray-800 font-bold text-base mb-2 group-hover:text-blue-600 transition-colors">Peraturan Daerah</h3>
+        <span
+            class="text-4xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">247</span>
+    </a>
+</div>
+            </section>
+
+
+     
+<!-- Produk Hukum Terbaru Section -->
+<section class="py-16 bg-white">
+<div class="container mx-auto px-4">
+    <div class="flex items-center justify-between mb-12">
+        <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-700">Produk Hukum Terbaru</h2>
+        </div>
+        <a
+            href="dokumen/lainnya.html"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center">
+            <span class="mr-2">→</span>
+            Lihat Semua
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Propemperda -->
+        <div
+            class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-lg transition-shadow p-6">
+            <div class="mb-4">
+                <div class="flex items-start justify-between mb-3">
+                    <h3 class="text-lg font-bold text-purple-700 hover:text-purple-800 flex-1">
+                        <a href="dokumen/detail/1.html">Program Pembentukan Peraturan Daerah Kota Bekasi Tahun 2024</a>
+                    </h3>
+                    <span
+                        class="bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full ml-2 whitespace-nowrap">
+                        Propemperda
+                    </span>
+                </div>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                    </svg>
+                    Propemperda
+                </div>
+                <div class="flex items-center text-sm text-gray-600 mb-4">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    2023-11-30
+                </div>
+                <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                    Dokumen yang memuat daftar rancangan peraturan daerah yang akan dibahas dan
+                    ditetapkan pada tahun 2024.
+                </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div class="text-sm text-gray-600 flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    PDF |
+                    <svg
+                        class="w-4 h-4 ml-2 mr-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                    </svg>
+                    1680 unduhan
+                </div>
+                <div class="flex gap-2">
+                    <a
+                        href="dokumen/detail/1.html"
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors inline-flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Lihat
+                    </a>
+                    <a
+                        href="dokumen/download/1.html"
+                        class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded text-sm font-medium transition-colors inline-flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                        </svg>
+                        Unduh
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Rancangan Perda -->
+        <div
+            class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-lg transition-shadow p-6">
+            <div class="mb-4">
+                <div class="flex items-start justify-between mb-3">
+                    <h3 class="text-lg font-bold text-purple-700 hover:text-purple-800 flex-1">
+                        <a href="dokumen/detail/2.html">Rancangan Peraturan Daerah tentang Retribusi Jasa Umum Kota Bekasi</a>
+                    </h3>
+                    <span
+                        class="bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full ml-2 whitespace-nowrap">
+                        Rancangan Perda
+                    </span>
+                </div>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                    </svg>
+                    Rancangan Perda
+                </div>
+                <div class="flex items-center text-sm text-gray-600 mb-4">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    2023-10-05
+                </div>
+                <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                    Rancangan peraturan daerah yang mengatur tentang retribusi jasa umum sebagai
+                    salah satu sumber pendapatan asli daerah.
+                </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div class="text-sm text-gray-600 flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    PDF |
+                    <svg
+                        class="w-4 h-4 ml-2 mr-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                    </svg>
+                    890 unduhan
+                </div>
+                <div class="flex gap-2">
+                    <a
+                        href="dokumen/detail/2.html"
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors inline-flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Lihat
+                    </a>
+                    <a
+                        href="dokumen/download/2.html"
+                        class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded text-sm font-medium transition-colors inline-flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                        </svg>
+                        Unduh
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Keputusan Wali Kota -->
+        <div
+            class="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-lg transition-shadow p-6">
+            <div class="mb-4">
+                <div class="flex items-start justify-between mb-3">
+                    <h3 class="text-lg font-bold text-purple-700 hover:text-purple-800 flex-1">
+                        <a href="dokumen/detail/3.html">Keputusan Wali Kota Bekasi Nomor 89 Tahun 2023
+                            tentang Pembentukan Tim Koordinasi JDIH</a>
+                    </h3>
+                    <span
+                        class="bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full ml-2 whitespace-nowrap">
+                        Keputusan Wali Kota
+                    </span>
+                </div>
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                    </svg>
+                    Keputusan Wali Kota
+                </div>
+                <div class="flex items-center text-sm text-gray-600 mb-4">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    2023-09-10
+                </div>
+                <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                    Keputusan wali kota tentang pembentukan tim koordinasi JDIH Kota Bekasi untuk
+                    mengoptimalkan pengelolaan dokumentasi dan informasi hukum daerah.
+                </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div class="text-sm text-gray-600 flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    PDF |
+                    <svg
+                        class="w-4 h-4 ml-2 mr-1"
+                        fill="none"
+                        stroke="currentColor"
+                        viewbox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                    </svg>
+                    980 unduhan
+                </div>
+                <div class="flex gap-2">
+                    <a
+                        href="dokumen/detail/3.html"
+                        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors inline-flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Lihat
+                    </a>
+                    <a
+                        href="dokumen/download/3.html"
+                        class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded text-sm font-medium transition-colors inline-flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                        </svg>
+                        Unduh
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+       
+<!-- Statistik grafik -->
+<section>
+     <img
+            src="data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%221400%22%20height%3D%22430%22%20viewBox%3D%220%200%201400%20430%22%20style%3D%22background%3A%230f0f0f%3B%20font-family%3ASegoe%20UI%2C%20sans-serif%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%3C!--%20Judul%20--%3E%0A%20%20%3Ctext%20x%3D%2230%22%20y%3D%2245%22%20fill%3D%22%23fff%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%3EStatistik%20Dokumen%20JDIH%3C%2Ftext%3E%0A%20%20%3Ctext%20x%3D%2230%22%20y%3D%2280%22%20fill%3D%22%23ccc%22%20font-size%3D%2220%22%3EPertumbuhan%20jumlah%20dokumen%20hukum%20per%20kategori%3C%2Ftext%3E%0A%0A%20%20%3C!--%20Garis%20Grid%20Horizontal%20--%3E%0A%20%20%3Cg%20stroke%3D%22%23333%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%22100%22%20y1%3D%22110%22%20x2%3D%221320%22%20y2%3D%22110%22%3E%3C%2Fline%3E%0A%20%20%20%20%3Cline%20x1%3D%22100%22%20y1%3D%22150%22%20x2%3D%221320%22%20y2%3D%22150%22%3E%3C%2Fline%3E%0A%20%20%20%20%3Cline%20x1%3D%22100%22%20y1%3D%22190%22%20x2%3D%221320%22%20y2%3D%22190%22%3E%3C%2Fline%3E%0A%20%20%20%20%3Cline%20x1%3D%22100%22%20y1%3D%22230%22%20x2%3D%221320%22%20y2%3D%22230%22%3E%3C%2Fline%3E%0A%20%20%20%20%3Cline%20x1%3D%22100%22%20y1%3D%22270%22%20x2%3D%221320%22%20y2%3D%22270%22%3E%3C%2Fline%3E%0A%20%20%20%20%3Cline%20x1%3D%22100%22%20y1%3D%22310%22%20x2%3D%221320%22%20y2%3D%22310%22%3E%3C%2Fline%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Y%20Axis%20Labels%20--%3E%0A%20%20%3Cg%20fill%3D%22%23ccc%22%20font-size%3D%2216%22%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%22%20y%3D%22115%22%3E100%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%22%20y%3D%22155%22%3E80%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%22%20y%3D%22195%22%3E60%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%22%20y%3D%22235%22%3E40%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%22%20y%3D%22275%22%3E20%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2250%22%20y%3D%22315%22%3E0%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20X%20Axis%20Labels%20--%3E%0A%20%20%3Cg%20fill%3D%22%23ccc%22%20font-size%3D%2218%22%3E%0A%20%20%20%20%3Ctext%20x%3D%22165%22%20y%3D%22355%22%3E2019%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%22365%22%20y%3D%22355%22%3E2020%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%22565%22%20y%3D%22355%22%3E2021%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%22765%22%20y%3D%22355%22%3E2022%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%22965%22%20y%3D%22355%22%3E2023%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%221165%22%20y%3D%22355%22%3E2024%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Data%20Points%20--%3E%0A%20%20%3C!--%20Peraturan%20Daerah%20-%20Blue%20--%3E%0A%20%20%3Cpolyline%20fill%3D%22none%22%20stroke%3D%22%231E90FF%22%20stroke-width%3D%224%22%20points%3D%22165%2C260%20365%2C250%20565%2C215%20765%2C200%20965%2C170%201165%2C160%22%3E%3C%2Fpolyline%3E%0A%20%20%3Cg%20fill%3D%22%231E90FF%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22165%22%20cy%3D%22260%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22365%22%20cy%3D%22250%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22565%22%20cy%3D%22215%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22765%22%20cy%3D%22200%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22965%22%20cy%3D%22170%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%221165%22%20cy%3D%22160%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ctext%20x%3D%22900%22%20y%3D%22150%22%20fill%3D%22%231E90FF%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%3EPeraturan%20Daerah%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Keputusan%20Bupati%20-%20Green%20--%3E%0A%20%20%3Cpolyline%20fill%3D%22none%22%20stroke%3D%22%2300FF7F%22%20stroke-width%3D%224%22%20points%3D%22165%2C295%20365%2C280%20565%2C255%20765%2C265%20965%2C247%201165%2C235%22%3E%3C%2Fpolyline%3E%0A%20%20%3Cg%20fill%3D%22%2300FF7F%22%3E%0A%20%20%20%20%3Crect%20x%3D%22158%22%20y%3D%22288%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Crect%20x%3D%22358%22%20y%3D%22273%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Crect%20x%3D%22558%22%20y%3D%22248%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Crect%20x%3D%22758%22%20y%3D%22258%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Crect%20x%3D%22958%22%20y%3D%22240%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Crect%20x%3D%221158%22%20y%3D%22228%22%20width%3D%2214%22%20height%3D%2214%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Ctext%20x%3D%22500%22%20y%3D%22225%22%20fill%3D%22%2300FF7F%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%3EKeputusan%20Bupati%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Peraturan%20Bupati%20-%20Yellow%20--%3E%0A%20%20%3Cpolyline%20fill%3D%22none%22%20stroke%3D%22%23FFD700%22%20stroke-width%3D%224%22%20points%3D%22165%2C302%20365%2C287%20565%2C268%20765%2C252%20965%2C237%201165%2C220%22%3E%3C%2Fpolyline%3E%0A%20%20%3Cg%20fill%3D%22%23FFD700%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22165%22%20cy%3D%22302%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22365%22%20cy%3D%22287%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22565%22%20cy%3D%22268%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22765%22%20cy%3D%22252%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22965%22%20cy%3D%22237%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ccircle%20cx%3D%221165%22%20cy%3D%22220%22%20r%3D%227%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ctext%20x%3D%22900%22%20y%3D%22260%22%20fill%3D%22%23FFD700%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%3EPeraturan%20Bupati%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Instruksi%20Bupati%20-%20Orange%20--%3E%0A%20%20%3Cpolyline%20fill%3D%22none%22%20stroke%3D%22%23FF4500%22%20stroke-width%3D%224%22%20points%3D%22165%2C315%20365%2C305%20565%2C290%20765%2C280%20965%2C265%201165%2C250%22%3E%3C%2Fpolyline%3E%0A%20%20%3Cg%20fill%3D%22%23FF4500%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22165%2C315%20158%2C325%20172%2C325%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22365%2C305%20358%2C315%20372%2C315%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22565%2C290%20558%2C300%20572%2C300%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22765%2C280%20758%2C290%20772%2C290%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Cpolygon%20points%3D%22965%2C265%20958%2C275%20972%2C275%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Cpolygon%20points%3D%221165%2C250%201158%2C260%201172%2C260%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Ctext%20x%3D%22920%22%20y%3D%22295%22%20fill%3D%22%23FF4500%22%20font-size%3D%2220%22%20font-weight%3D%22600%22%3EInstruksi%20Bupati%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C!--%20Legend%20Kanan%20--%3E%0A%20%20%3Cg%20font-size%3D%2218%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%221300%22%20cy%3D%22150%22%20r%3D%227%22%20fill%3D%22%231E90FF%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ctext%20x%3D%221320%22%20y%3D%22156%22%20fill%3D%22%23fff%22%3EPeratudasdran%20Daerah%3C%2Ftext%3E%0A%0A%20%20%20%20%3Crect%20x%3D%221293%22%20y%3D%22175%22%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22%2300FF7F%22%20rx%3D%223%22%3E%3C%2Frect%3E%0A%20%20%20%20%3Ctext%20x%3D%221320%22%20y%3D%22187%22%20fill%3D%22%23fff%22%3EKeputusan%20Bupati%3C%2Ftext%3E%0A%0A%20%20%20%20%3Ccircle%20cx%3D%221300%22%20cy%3D%22215%22%20r%3D%227%22%20fill%3D%22%23FFD700%22%3E%3C%2Fcircle%3E%0A%20%20%20%20%3Ctext%20x%3D%221320%22%20y%3D%22220%22%20fill%3D%22%23fff%22%3EPeraturan%20Bupati%3C%2Ftext%3E%0A%0A%20%20%20%20%3Cpolygon%20points%3D%221293%2C245%201286%2C255%201300%2C255%22%20fill%3D%22%23FF4500%22%3E%3C%2Fpolygon%3E%0A%20%20%20%20%3Ctext%20x%3D%221320%22%20y%3D%22255%22%20fill%3D%22%23fff%22%3EInstruksi%20Bupati%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E"
+            alt="Grafik Statistik JDIH"
+            class="w-full h-auto">
+</section>
+
+
+            <!-- Aplikasi Section -->
+            <section
+                class="py-20 xl:pt-24 bg-gray-50"
+                style="background-image: url('flex-ui-assets/elements/pattern-white.svg'); background-position: center;">
+                <div class="container px-4 mx-auto">
+                    <h3
+                        class="mb-8 text-center font-medium leading-6 text-coolGray-400 animate-fade-in">Aplikasi</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                        <!-- Si Kabayan -->
+                        <div class="animate-fade-in-up" style="animation-delay: 0.1s;">
+                            <a
+                                href="https://kabayanpasti.kemenkum.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link block bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../i0.wp.com/images4.imagebam.com/d7/cd/ce/ME1710TL_o1bbe.png?w=250"
+                                    alt="Si Kabayan"/>
+                                <p class="mt-3 text-center text-sm text-gray-600 font-medium">Si Kabayan</p>
+                            </a>
+                        </div>
+
+                        <!-- E-Court Mahkamah Agung -->
+                        <div class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                            <a
+                                href="https://ecourt.mahkamahagung.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link block bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../i0.wp.com/ecourt.mahkamahagung.go.id/resources/main/img/logo-e1bbe.png?w=250"
+                                    alt="E-Court Mahkamah Agung"/>
+                                <p class="mt-3 text-center text-sm text-gray-600 font-medium">E-Court MA</p>
+                            </a>
+                        </div>
+
+                        <!-- E-Report JDIHN -->
+                        <div class="animate-fade-in-up" style="animation-delay: 0.3s;">
+                            <a
+                                href="https://e-report.jdihn.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link block bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../i0.wp.com/images4.imagebam.com/79/9d/92/ME1710XM_o.png"
+                                    alt="E-Report JDIHN"/>
+                                <p class="mt-3 text-center text-sm text-gray-600 font-medium">E-Report JDIHN</p>
+                            </a>
+                        </div>
+
+                        <!-- E-Koreksi -->
+                        <div class="animate-fade-in-up" style="animation-delay: 0.4s;">
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link block bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="https://placehold.co/600x400/EEE/31343C?text=E-Koreksi"
+                                    alt="E-Koreksi"/>
+                                <p class="mt-3 text-center text-sm text-gray-600 font-medium">E-Koreksi</p>
+                            </a>
+                        </div>
+
+                        <!-- E-Penomoran -->
+                        <div class="animate-fade-in-up" style="animation-delay: 0.5s;">
+                            <a
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link block bg-white rounded-lg p-4 hover:shadow-lg transition-shadow">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="https://placehold.co/600x400/EEE/31343C?text=E-Penomoran"
+                                    alt="E-Penomoran"/>
+                                <p class="mt-3 text-center text-sm text-gray-600 font-medium">E-Penomoran</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+
+            <!-- Monografi Hukum Section -->
+            <section class="py-16 bg-gray-100">
+                <div class="container mx-auto px-4">
+                    <div class="flex items-center justify-between mb-12">
+                        <div>
+                            <h2
+                                class="mb-2 text-2xl md:text-4xl leading-tight text-gray-900 font-bold tracking-tighter">Monografi Hukum</h2>
+                            <p class="text-base text-gray-600">Kumpulan monografi hukum unggulan untuk mendukung kajian peraturan daerah.</p>
+                        </div>
+                        <a
+                            href="dokumen/lainnya3061.html?jenis=monografi"
+                            class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">Lihat Semua</a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a
+                            href="dokumen/detail/monografi/perencanaan-pembangunan.html"
+                            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 flex flex-col justify-between border border-gray-100 hover:border-green-400">
+                            <div>
+                                <div class="mb-4 overflow-hidden rounded-lg">
+                                    <img
+                                        class="w-full h-40 object-cover"
+                                        src="../jdih.bekasikota.go.id/jdih/web/uploads/perpustakaan/cover_buku_25-10-20%2009_25_21_.jpg"
+                                        alt="Sampul Monografi Perencanaan Pembangunan">
+                                </div>
+                                <p class="text-xs uppercase tracking-wide text-gray-500">Monografi</p>
+                                <h3 class="text-lg font-semibold text-gray-900">Perencanaan Pembangunan</h3>
+                                <p class="mt-3 text-sm text-gray-600 leading-relaxed">Analisis kebijakan pembangunan daerah dan implikasinya terhadap tata kota Bekasi.</p>
+                            </div>
+                            <div class="mt-6 text-xs text-gray-500 flex items-center justify-between">
+                                <span>Terbit 2024</span>
+                                <span>PDF • 3.2 MB</span>
+                            </div>
+                        </a>
+
+                        <a
+                            href="dokumen/detail/monografi/pelayanan-publik.html"
+                            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 flex flex-col justify-between border border-gray-100 hover:border-green-400">
+                            <div>
+                                <div class="mb-4 overflow-hidden rounded-lg">
+                                    <img
+                                        class="w-full h-40 object-cover"
+                                        src="../jdih.bekasikota.go.id/jdih/web/uploads/perpustakaan/cover_buku_25-10-20%2009_28_17_.jpg"
+                                        alt="Sampul Monografi Pelayanan Publik">
+                                </div>
+                                <p class="text-xs uppercase tracking-wide text-gray-500">Monografi</p>
+                                <h3 class="text-lg font-semibold text-gray-900">Pelayanan Publik</h3>
+                                <p class="mt-3 text-sm text-gray-600 leading-relaxed">Pembahasan standar pelayanan publik serta inovasi layanan pemerintahan daerah.</p>
+                            </div>
+                            <div class="mt-6 text-xs text-gray-500 flex items-center justify-between">
+                                <span>Terbit 2023</span>
+                                <span>PDF • 2.5 MB</span>
+                            </div>
+                        </a>
+
+                        <a
+                            href="dokumen/detail/monografi/pengelolaan-lingkungan.html"
+                            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 flex flex-col justify-between border border-gray-100 hover:border-green-400">
+                            <div>
+                                <div class="mb-4 overflow-hidden rounded-lg">
+                                    <img
+                                        class="w-full h-40 object-cover"
+                                        src="../jdih.bekasikota.go.id/jdih/web/uploads/perpustakaan/cover_buku_25-10-21%2001_59_31_.jpg"
+                                        alt="Sampul Monografi Pengelolaan Lingkungan">
+                                </div>
+                                <p class="text-xs uppercase tracking-wide text-gray-500">Monografi</p>
+                                <h3 class="text-lg font-semibold text-gray-900">Pengelolaan Lingkungan</h3>
+                                <p class="mt-3 text-sm text-gray-600 leading-relaxed">Kajian hukum tentang pengelolaan lingkungan hidup di wilayah kota Bekasi.</p>
+                            </div>
+                            <div class="mt-6 text-xs text-gray-500 flex items-center justify-between">
+                                <span>Terbit 2022</span>
+                                <span>PDF • 4.1 MB</span>
+                            </div>
+                        </a>
+
+                        <a
+                            href="dokumen/detail/monografi/good-governance.html"
+                            class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow p-6 flex flex-col justify-between border border-gray-100 hover:border-green-400">
+                            <div>
+                                <div class="mb-4 overflow-hidden rounded-lg">
+                                    <img
+                                        class="w-full h-40 object-cover"
+                                        src="../jdih.bekasikota.go.id/jdih/web/uploads/perpustakaan/cover_buku_25-10-21%2002_16_37_.jpg"
+                                        alt="Sampul Monografi Good Governance">
+                                </div>
+                                <p class="text-xs uppercase tracking-wide text-gray-500">Monografi</p>
+                                <h3 class="text-lg font-semibold text-gray-900">Good Governance</h3>
+                                <p class="mt-3 text-sm text-gray-600 leading-relaxed">Panduan penerapan tata kelola pemerintahan yang baik di lingkungan pemerintah kota.</p>
+                            </div>
+                            <div class="mt-6 text-xs text-gray-500 flex items-center justify-between">
+                                <span>Terbit 2021</span>
+                                <span>PDF • 3.8 MB</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+
+            <!-- Survey & Statistics Section -->
+            <section class="py-16 bg-gradient-to-br from-gray-50 to-gray-100">
+                <div class="container mx-auto px-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                        <!-- Survey Kepuasan Widget -->
+                        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-bold mb-2">Survey Kepuasan</h3>
+                                        <p class="text-blue-100">Berikan penilaian Anda terhadap layanan kami</p>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <!-- Current Rating Display -->
+                                <div class="text-center mb-6 pb-6 border-b border-gray-200">
+                                    <div class="text-5xl font-bold text-blue-600 mb-2">4.8</div>
+                                    <div class="flex items-center justify-center mb-2">
+                                        <svg class="w-6 h-6 text-yellow-400 fill-current" viewbox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                        </svg>
+                                        <svg class="w-6 h-6 text-yellow-400 fill-current" viewbox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                        </svg>
+                                        <svg class="w-6 h-6 text-yellow-400 fill-current" viewbox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                        </svg>
+                                        <svg class="w-6 h-6 text-yellow-400 fill-current" viewbox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                        </svg>
+                                        <svg class="w-6 h-6 text-gray-300 fill-current" viewbox="0 0 20 20">
+                                            <path
+                                                d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-gray-600">Dari
+                                        <span class="font-semibold">1,234 responden</span></p>
+                                </div>
+
+                                <!-- Rating Bars -->
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex items-center">
+                                        <span class="text-sm w-12 text-gray-600">5 ⭐</span>
+                                        <div class="flex-1 mx-3">
+                                            <div class="bg-gray-200 rounded-full h-2">
+                                                <div class="bg-yellow-400 h-2 rounded-full" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm w-12 text-right text-gray-600">75%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm w-12 text-gray-600">4 ⭐</span>
+                                        <div class="flex-1 mx-3">
+                                            <div class="bg-gray-200 rounded-full h-2">
+                                                <div class="bg-yellow-400 h-2 rounded-full" style="width: 18%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm w-12 text-right text-gray-600">18%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm w-12 text-gray-600">3 ⭐</span>
+                                        <div class="flex-1 mx-3">
+                                            <div class="bg-gray-200 rounded-full h-2">
+                                                <div class="bg-yellow-400 h-2 rounded-full" style="width: 5%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm w-12 text-right text-gray-600">5%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm w-12 text-gray-600">2 ⭐</span>
+                                        <div class="flex-1 mx-3">
+                                            <div class="bg-gray-200 rounded-full h-2">
+                                                <div class="bg-yellow-400 h-2 rounded-full" style="width: 1%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm w-12 text-right text-gray-600">1%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-sm w-12 text-gray-600">1 ⭐</span>
+                                        <div class="flex-1 mx-3">
+                                            <div class="bg-gray-200 rounded-full h-2">
+                                                <div class="bg-yellow-400 h-2 rounded-full" style="width: 1%"></div>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm w-12 text-right text-gray-600">1%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Survey Button -->
+                                <a
+                                    href="survey.html"
+                                    class="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-lg font-semibold transition-colors">
+                                    Isi Survey Sekarang
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Statistik Kunjungan Widget -->
+                        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                            <div class="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-2xl font-bold mb-2">Statistik Kunjungan</h3>
+                                        <p class="text-green-100">Data pengunjung portal JDIH</p>
+                                    </div>
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-full">
+                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <!-- Visitor Stats Grid -->
+                                <div class="grid grid-cols-2 gap-4 mb-6">
+                                    <div
+                                        class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-blue-600 mb-1">4,567</div>
+                                        <div class="text-sm text-blue-700 font-medium">Hari Ini</div>
+                                    </div>
+                                    <div
+                                        class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-purple-600 mb-1">32,891</div>
+                                        <div class="text-sm text-purple-700 font-medium">Bulan Ini</div>
+                                    </div>
+                                    <div
+                                        class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-orange-600 mb-1">125,450</div>
+                                        <div class="text-sm text-orange-700 font-medium">Tahun Ini</div>
+                                    </div>
+                                    <div
+                                        class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 text-center">
+                                        <div class="text-3xl font-bold text-green-600 mb-1">458,923</div>
+                                        <div class="text-sm text-green-700 font-medium">Total</div>
+                                    </div>
+                                </div>
+
+                                <!-- Popular Pages -->
+                                <div class="border-t border-gray-200 pt-6">
+                                    <h4 class="font-bold text-gray-900 mb-4 flex items-center">
+                                        <svg
+                                            class="w-5 h-5 mr-2 text-green-600"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewbox="0 0 24 24">
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                        </svg>
+                                        Halaman Terpopuler
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                                                <span class="text-sm text-gray-700">Peraturan Daerah</span>
+                                            </div>
+                                            <span class="text-sm font-semibold text-gray-900">8,234</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                                                <span class="text-sm text-gray-700">Peraturan Walikota</span>
+                                            </div>
+                                            <span class="text-sm font-semibold text-gray-900">6,891</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <div class="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
+                                                <span class="text-sm text-gray-700">Berita & Artikel</span>
+                                            </div>
+                                            <span class="text-sm font-semibold text-gray-900">5,432</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <div class="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+                                                <span class="text-sm text-gray-700">PPID</span>
+                                            </div>
+                                            <span class="text-sm font-semibold text-gray-900">4,123</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- View Full Stats Button -->
+                                <a
+                                    href="statistik.html"
+                                    class="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-3 rounded-lg font-semibold transition-colors mt-6">
+                                    Lihat Detail Statistik
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+          
+            <!-- Latest News Section -->
+<section class="py-16 bg-gray-50">
+<div class="container mx-auto px-4">
+    <div class="flex items-center justify-between mb-12">
+        <div>
+            <h2
+                class="mb-2 text-2xl md:text-4xl leading-tight text-gray-900 font-bold tracking-tighter">Berita Terbaru</h2>
+            <p class="text-base text-gray-600">Informasi dan perkembangan terkini seputar JDIH</p>
+        </div>
+        <a
+            href="publikasi/berita.html"
+            class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">Lihat Semua</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+            <div
+                class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                <img
+                    src="https://placehold.co/800x400"
+                    alt="Peluncuran Portal JDIH Kota Bekasi Versi Terbaru"
+                    class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <span>20 Oktober 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>teknologi</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-gray-900 leading-tight">
+                        <a
+                            href="publikasi/berita/1.html"
+                            class="hover:text-green-600 transition-colors">
+                            Peluncuran Portal JDIH Kota Bekasi Versi Terbaru
+                        </a>
+                    </h3>
+                    <p class="text-gray-600 mb-4">Portal JDIH Kota Bekasi kini hadir dengan tampilan dan fitur yang lebih modern untuk memudahkan akses informasi hukum.</p>
+                    <a
+                        href="publikasi/berita/1.html"
+                        class="text-green-500 hover:text-green-600 font-medium">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            
+            <div
+                class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                <img
+                    src="https://placehold.co/800x400"
+                    alt="Sosialisasi Peraturan Daerah Nomor 5 Tahun 2024"
+                    class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <span>18 Oktober 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>peraturan</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-gray-900 leading-tight">
+                        <a
+                            href="publikasi/berita/2.html"
+                            class="hover:text-green-600 transition-colors">
+                            Sosialisasi Peraturan Daerah Nomor 5 Tahun 2024
+                        </a>
+                    </h3>
+                    <p class="text-gray-600 mb-4">Dinas Hukum Kota Bekasi mengadakan sosialisasi Perda terbaru tentang Pengelolaan Lingkungan Hidup kepada masyarakat.</p>
+                    <a
+                        href="publikasi/berita/2.html"
+                        class="text-green-500 hover:text-green-600 font-medium">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            
+            <div
+                class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                <img
+                    src="https://placehold.co/800x400"
+                    alt="Workshop Penyusunan Peraturan Daerah untuk ASN"
+                    class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <span>15 Oktober 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>pelatihan</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-gray-900 leading-tight">
+                        <a
+                            href="publikasi/berita/3.html"
+                            class="hover:text-green-600 transition-colors">
+                            Workshop Penyusunan Peraturan Daerah untuk ASN
+                        </a>
+                    </h3>
+                    <p class="text-gray-600 mb-4">Pelatihan khusus bagi Aparatur Sipil Negara untuk meningkatkan kualitas penyusunan regulasi daerah.</p>
+                    <a
+                        href="publikasi/berita/3.html"
+                        class="text-green-500 hover:text-green-600 font-medium">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            
+            <div
+                class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                <img
+                    src="https://placehold.co/800x400"
+                    alt="Penandatanganan MoU Kerjasama JDIH Antar Daerah"
+                    class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <span>12 Oktober 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>kerjasama</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-gray-900 leading-tight">
+                        <a
+                            href="publikasi/berita/4.html"
+                            class="hover:text-green-600 transition-colors">
+                            Penandatanganan MoU Kerjasama JDIH Antar Daerah
+                        </a>
+                    </h3>
+                    <p class="text-gray-600 mb-4">Kota Bekasi menjalin kerjasama dengan kota-kota lain untuk sharing best practice pengelolaan JDIH.</p>
+                    <a
+                        href="publikasi/berita/4.html"
+                        class="text-green-500 hover:text-green-600 font-medium">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            
+            <div
+                class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                <img
+                    src="https://placehold.co/800x400"
+                    alt="Monitoring dan Evaluasi Implementasi Perda"
+                    class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <span>10 Oktober 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>evaluasi</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-gray-900 leading-tight">
+                        <a
+                            href="publikasi/berita/5.html"
+                            class="hover:text-green-600 transition-colors">
+                            Monitoring dan Evaluasi Implementasi Perda
+                        </a>
+                    </h3>
+                    <p class="text-gray-600 mb-4">Tim monitoring JDIH melakukan evaluasi terhadap implementasi peraturan daerah yang telah berlaku.</p>
+                    <a
+                        href="publikasi/berita/5.html"
+                        class="text-green-500 hover:text-green-600 font-medium">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            
+            <div
+                class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                <img
+                    src="https://placehold.co/800x400"
+                    alt="Digitalisasi Arsip Peraturan Daerah Era 1999-2010"
+                    class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-gray-500 mb-2">
+                        <span>8 Oktober 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>teknologi</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-gray-900 leading-tight">
+                        <a
+                            href="publikasi/berita/6.html"
+                            class="hover:text-green-600 transition-colors">
+                            Digitalisasi Arsip Peraturan Daerah Era 1999-2010
+                        </a>
+                    </h3>
+                    <p class="text-gray-600 mb-4">Proses digitalisasi dokumen peraturan daerah lama untuk mempermudah akses dan preservasi dokumen.</p>
+                    <a
+                        href="publikasi/berita/6.html"
+                        class="text-green-500 hover:text-green-600 font-medium">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+            <!-- Mobile App Section -->
+            <section
+                class="relative py-20 bg-gradient-to-br from-green-50 to-white overflow-hidden">
+                <!-- Decorative elements -->
+                <img
+                    class="hidden lg:block absolute top-0 left-0 mt-24 animate-pulse"
+                    src="flex-ui-assets/icons/dots/blue-dot-left-bars.html"
+                    alt=""/>
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 bg-green-100 rounded-full opacity-20 -mr-32 -mt-32"></div>
+                <div
+                    class="absolute bottom-0 left-0 w-96 h-96 bg-green-50 rounded-full opacity-30 -ml-48 -mb-48"></div>
+
+                <div class="relative container px-4 mx-auto">
+                    <div class="flex flex-wrap items-center -mx-4">
+                        <div class="w-full md:w-3/5 px-4 mb-16 md:mb-0">
+                            <div class="animate-fade-in-up">
+                                <span
+                                    class="inline-block py-1 px-3 mb-4 text-xs font-semibold text-green-600 bg-green-100 rounded-full uppercase tracking-wide">Mobile Application</span>
+                                <h2
+                                    class="mb-6 text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-gray-800 leading-tight">
+                                    Unduh JDIH Kota Bekasi<br/>
+                                    <span class="text-green-600">Mobile Apps</span>
+                                </h2>
+                                <div class="max-w-xl">
+                                    <p class="mb-8 text-lg md:text-xl text-gray-600 leading-relaxed">
+                                        Akses peraturan daerah dan informasi hukum Kota Bekasi dengan mudah melalui
+                                        aplikasi mobile. Tersedia untuk perangkat Android dan iOS.
+                                    </p>
+                                    <ul class="mb-10 space-y-3">
+                                        <li class="flex items-center text-gray-700">
+                                            <svg
+                                                class="w-5 h-5 mr-3 text-green-500"
+                                                fill="currentColor"
+                                                viewbox="0 0 20 20">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                    clip-rule="evenodd"></path>
+                                            </svg>
+                                            Pencarian produk hukum yang cepat dan akurat
+                                        </li>
+                                        <li class="flex items-center text-gray-700">
+                                            <svg
+                                                class="w-5 h-5 mr-3 text-green-500"
+                                                fill="currentColor"
+                                                viewbox="0 0 20 20">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                    clip-rule="evenodd"></path>
+                                            </svg>
+                                            Unduh dan simpan dokumen untuk dibaca offline
+                                        </li>
+                                        <li class="flex items-center text-gray-700">
+                                            <svg
+                                                class="w-5 h-5 mr-3 text-green-500"
+                                                fill="currentColor"
+                                                viewbox="0 0 20 20">
+                                                <path
+                                                    fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                    clip-rule="evenodd"></path>
+                                            </svg>
+                                            Notifikasi peraturan terbaru secara real-time
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <a
+                                        class="transform hover:scale-105 transition-transform duration-300 hover:shadow-lg"
+                                        href="#"
+                                        title="Download on App Store">
+                                        <img
+                                            class="h-12 md:h-14"
+                                            src="https://static.shuffle.dev/components/preview/13cc8851-49ef-409e-8e75-f9c806fd5567/assets/public/zeus-assets/buttons/app-store.svg"
+                                            alt="App Store"/>
+                                    </a>
+                                    <a
+                                        class="transform hover:scale-105 transition-transform duration-300 hover:shadow-lg"
+                                        href="https://play.google.com/store/apps/details?id=id.bekasi.patriotsinglewindows"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title="Get it on Google Play">
+                                        <img
+                                            class="h-12 md:h-14"
+                                            src="https://static.shuffle.dev/components/preview/13cc8851-49ef-409e-8e75-f9c806fd5567/assets/public/zeus-assets/buttons/google-play.svg"
+                                            alt="Google Play"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-2/5 px-4">
+                            <div class="relative animate-fade-in-up" style="animation-delay: 0.2s;">
+                                <!-- Floating animation -->
+                                <div class="floating-device">
+                                    <img
+                                        class="h-64 lg:h-96 mx-auto drop-shadow-2xl"
+                                        src="images/2-devices.svg"
+                                        alt="JDIH Mobile App"/>
+                                </div>
+                                <!-- Decorative circles -->
+                                <div
+                                    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-green-200 rounded-full opacity-20 animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+                        <!-- Link Terkait Section -->
+            <section
+                class="py-20 xl:pt-24 bg-white"
+                style="background-image: url('flex-ui-assets/elements/pattern-white.svg'); background-position: center;">
+                <div class="container px-4 mx-auto">
+                    <h3
+                        class="mb-8 text-center font-medium leading-6 text-coolGray-400 animate-fade-in">Link Terkait - Portal JDIH</h3>
+                    <div class="flex flex-wrap justify-center -mx-4">
+                        <!-- JDIH Kementerian Dalam Negeri -->
+                        <div
+                            class="w-1/2 md:w-1/3 lg:w-1/5 px-4 mb-8 lg:mb-0 animate-fade-in-up"
+                            style="animation-delay: 0.1s;">
+                            <a
+                                href="http://jdih.kemendagri.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../upload.wikimedia.org/wikipedia/commons/thumb/4/40/Seal_of_the_Ministry_of_Internal_Affairs_of_the/1280px-Seal_of_the_Ministry_of_Internal_Affairs_of_the_Republic_of_Indonesia_(2020_version).svg.png"
+                                    alt="JDIH Kemendagri"/>
+                            </a>
+                        </div>
+
+                        <!-- Website Bekasi Kota -->
+                        <div
+                            class="w-1/2 md:w-1/3 lg:w-1/5 px-4 mb-8 lg:mb-0 animate-fade-in-up"
+                            style="animation-delay: 0.2s;">
+                            <a
+                                href="https://www.bekasikota.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../www.bekasikota.go.id/uploads/logo-kota-bekasi-v2_03.png"
+                                    alt="Pemkot Bekasi"/>
+                            </a>
+                        </div>
+
+                        <!-- JDIH Nasional -->
+                        <div
+                            class="w-1/2 md:w-1/3 lg:w-1/5 px-4 mb-8 lg:mb-0 animate-fade-in-up"
+                            style="animation-delay: 0.3s;">
+                            <a
+                                href="https://jdihn.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../jdih.unsrat.ac.id/wp-content/themes/website-bphn/images/logo-awal-jdihn.png"
+                                    alt="JDIH Nasional"/>
+                            </a>
+                        </div>
+
+                        <!-- JDIH Jawa Barat -->
+                        <div
+                            class="w-1/2 md:w-1/3 lg:w-1/5 px-4 mb-8 md:mb-0 animate-fade-in-up"
+                            style="animation-delay: 0.4s;">
+                            <a
+                                href="https://jdih.jabarprov.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../web.archive.org/web/20220614135424im_/https_/jdih.jabarprov.go.id/assets/images/jdih.png"
+                                    alt="JDIH Jabar"/>
+                            </a>
+                        </div>
+
+                        <!-- JDIH DPRD Kota Bekasi -->
+                        <div
+                            class="w-1/2 md:w-1/3 lg:w-1/5 px-4 animate-fade-in-up"
+                            style="animation-delay: 0.5s;">
+                            <a
+                                href="https://jdih-dprd.bekasikota.go.id/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="logo-link">
+                                <img
+                                    class="mx-auto h-20 object-contain logo-zoom"
+                                    src="../web.archive.org/web/20230410024206if_/https_/jdih-dprd.bekasikota.go.id/po-content/neon/assets/images/jdihdprd.png"
+                                    alt="JDIH DPRD Bekasi"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+        </figure>
+    </a>
+</div>
+</div>
+</section>
+
+
+
+
+<!-- Custom JavaScript for Carousel -->
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Logo dan Info -->
+      <div class="col-span-1 md:col-span-2 lg:col-span-1">
+        <div class="flex items-center mb-4">
+          <img class="h-10 w-50 rounded-lg mr-3 bg-white p-1" src="images/logos/logo-jdih-bekasi.png" alt="Logo JDIH Kota Bekasi">
+        </div>
+
+        <p class="mb-4 leading-tight text-white-900 ">
+<span class="text-red-600">JDIH Kota Bekasi</span> hadir untuk meningkatkan pelayanan kepada masyarakat atas kebutuhan dokumentasi dan informasi hukum secara lengkap, akurat, mudah dan cepat.</p>
+
+        <div class="flex space-x-4">
+          <a href="https://www.facebook.com/jdih.kotabekasi" class="text-gray-300 hover:text-white transition-colors">
+            <img class="w-8 h-8 rounded" src="../upload.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_Facebook_icon.svg/1200px-2023_Facebook_icon.svg2d2d.png?20231011122028" alt="Facebook">
+          </a>
+          <a href="https://www.tiktok.com/@jdihbekasikota" class="text-gray-300 hover:text-white transition-colors">
+            <img class="w-8 h-8 rounded" src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Tiktok_icon.svg" alt="TikTok">
+          </a>
+          <a href="https://www.instagram.com/jdihkotabekasi/" class="text-gray-300 hover:text-white transition-colors">
+            <img class="w-8 h-8 rounded" src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram">
+          </a>
+          <a href="https://www.youtube.com/@jdihkotabekasi2014" class="text-gray-300 hover:text-white transition-colors">
+            <img class="w-8 h-8 rounded" src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_(2017).svg" alt="YouTube">
+          </a>
+        </div>
+      </div>
+      
+      <!-- Menu Utama -->
+      <div>
+        <h4 class="text-lg font-semibold mb-4">Menu Utama</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">Beranda</a></li>
+          <li><a href="profile/sejarah.html" class="text-gray-300 hover:text-white transition-colors">Profile</a></li>
+          <li><a href="publikasi/berita.html" class="text-gray-300 hover:text-white transition-colors">Publikasi</a></li>
+          <li><a href="galeri.html" class="text-gray-300 hover:text-white transition-colors">Galeri</a></li>
+          <li><a href="dokumen/renja.html" class="text-gray-300 hover:text-white transition-colors">Dokumen</a></li>
+        </ul>
+      </div>
+      
+      <!-- Layanan -->
+      <div>
+        <h4 class="text-lg font-semibold mb-4">Layanan</h4>
+        <ul class="space-y-2">
+          <li><a href="layanan/call-center.html" class="text-gray-300 hover:text-white transition-colors">Call Center</a></li>
+          <li><a href="layanan/s4pn-lapor.html" class="text-gray-300 hover:text-white transition-colors">S4PN Lapor</a></li>
+          <li><a href="ppid/berkala.html" class="text-gray-300 hover:text-white transition-colors">PPID</a></li>
+          <li><a href="contact.html" class="text-gray-300 hover:text-white transition-colors">Hubungi Kami</a></li>
+        </ul>
+      </div>
+      
+      <!-- Kontak -->
+      <div>
+        <h4 class="text-lg font-semibold mb-4">Kontak</h4>
+        <div class="space-y-3 text-gray-300">
+          <div class="flex items-start">
+            <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+            </svg>
+            <p>Jl. Jend. Ahmad Yani No 1, Kelurahan Marga Jaya, Kec. Bekasi Selatan., Kota Bekasi</p>
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+            </svg>
+            <p>(021) 88961767</p>
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+            </svg>
+            <p>jdihbekasikota@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-700 mt-12 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-300 text-sm mb-4 md:mb-0">
+          © 2025 JDIH Kota Bekasi. Seluruh hak cipta dilindungi.
+        </p>
+        <div class="flex space-x-6 text-sm">
+          <a href="kebijakan-privasi.html" class="text-gray-300 hover:text-white transition-colors">Kebijakan Privasi</a>
+          <a href="syarat-ketentuan.html" class="text-gray-300 hover:text-white transition-colors">Syarat & Ketentuan</a>
+          <a href="sitemap.html" class="text-gray-300 hover:text-white transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="../code.highcharts.com/highcharts.html"></script>
+    <script src="../code.highcharts.com/modules/exporting.html"></script>
+    <script src="../code.highcharts.com/modules/export-data.html"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="js/charts-demo.js"></script>
+    <script src="../cdn.jsdelivr.net/npm/alpinejs%403.13.3/dist/cdn.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/audio-player.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            // Typewriter effect - remove cursor after animation
+            setTimeout(function() {
+                const typewriterElements = document.querySelectorAll('.typewriter-text');
+                typewriterElements.forEach(el => {
+                    el.classList.add('animation-done');
+                });
+            }, 3500); // Match with typing animation duration
+            
+            setTimeout(function() {
+                const typewriterDelayElements = document.querySelectorAll('.typewriter-delay');
+                typewriterDelayElements.forEach(el => {
+                    el.classList.add('animation-done');
+                });
+            }, 6500); // 3.5s + 3s delay
+            
+            // Sticky navbar scroll effect
+            const navbar = document.getElementById('main-nav');
+            let lastScroll = 0;
+            
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 100) {
+                    navbar.classList.add('shadow-xl');
+                } else {
+                    navbar.classList.remove('shadow-xl');
+                }
+                
+                lastScroll = currentScroll;
+            });
+            
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const mobileMenuIconOpen = document.querySelector('.mobile-menu-icon-open');
+            const mobileMenuIconClose = document.querySelector('.mobile-menu-icon-close');
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('show');
+                    mobileMenuIconOpen.classList.toggle('hidden');
+                    mobileMenuIconClose.classList.toggle('hidden');
+                });
+            }
+            
+            // Mobile dropdown toggles
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+            mobileDropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const container = this.closest('.mobile-dropdown-container');
+                    const menu = container.querySelector('.mobile-dropdown-menu');
+                    const arrow = this.querySelector('.mobile-dropdown-arrow');
+                    
+                    menu.classList.toggle('hidden');
+                    menu.classList.toggle('show');
+                    arrow.classList.toggle('rotate-180');
+                });
+            });
+            
+            // Desktop dropdown hover effects
+            const dropdownContainers = document.querySelectorAll('.dropdown-container');
+            dropdownContainers.forEach(container => {
+                const arrow = container.querySelector('.dropdown-arrow');
+                const menu = container.querySelector('.dropdown-menu');
+                
+                container.addEventListener('mouseenter', function() {
+                    if (arrow) arrow.classList.add('rotate-180');
+                    if (menu) menu.classList.remove('hidden');
+                });
+                
+                container.addEventListener('mouseleave', function() {
+                    if (arrow) arrow.classList.remove('rotate-180');
+                    if (menu) menu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+                <script src="../cdn.jsdelivr.net/gh/pemkotbekasi/Accessibility-Widget/sienna.min.js" defer></script>
+
+    
+</body>
+
+<!-- Mirrored from localhost:3200/ by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 24 Oct 2025 12:52:44 GMT -->
+</html>
